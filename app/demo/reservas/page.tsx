@@ -84,6 +84,8 @@ export default function DemoReservas() {
     setItems(load());
     try {
       const q = new URLSearchParams(window.location.search);
+      const rid = (q.get("r") || "").slice(0, 60);
+      if (rid) fetch("/api/demo-visit", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ r: rid, demo: "reservas" }), keepalive: true }).catch(() => {});
       const n = (q.get("n") || "").replace(/[^A-Za-zÀ-ÿ0-9 &.'\-]/g, "").trim().slice(0, 40);
       const list = SERVICES_BY_TYPE[q.get("t") || ""];
       if (n || list) {

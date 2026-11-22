@@ -125,6 +125,8 @@ export default function DemoDocumentacion() {
   useEffect(() => {
     try {
       const q = new URLSearchParams(window.location.search);
+      const rid = (q.get("r") || "").slice(0, 60);
+      if (rid) fetch("/api/demo-visit", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ r: rid, demo: "documentacion" }), keepalive: true }).catch(() => {});
       const n = (q.get("n") || "").replace(/[^A-Za-zÀ-ÿ0-9 &.'\-]/g, "").trim().slice(0, 40);
       if (n) {
         setDespacho(n);
